@@ -1,0 +1,86 @@
+{
+  "survey": "Autumn river survey",
+  "observer": "Volunteer group Ålsund",
+  "complete": true,
+  "remarks": null,
+  "stations": [
+    {
+      "code": "R-01",
+      "name": "Mill bridge",
+      "setting": {
+        "bank": "left",
+        "shade": 0.35
+      },
+      "species": [
+        "heron",
+        "kingfisher"
+      ],
+      "readings": [
+        {
+          "day": "2031-09-01",
+          "depth_cm": 84.5,
+          "clarity": 7
+        },
+        {
+          "day": "2031-09-08",
+          "depth_cm": 91.25,
+          "clarity": 6
+        },
+        {
+          "day": "2031-09-22",
+          "depth_cm": 0,
+          "clarity": null
+        }
+      ]
+    },
+    {
+      "code": "R-02",
+      "name": "Old ferry",
+      "setting": {
+        "bank": "right",
+        "shade": 0.1
+      },
+      "species": [],
+      "readings": [
+        {
+          "day": "2031-09-01",
+          "depth_cm": 132.0,
+          "clarity": 5
+        },
+        {
+          "day": "2031-09-08",
+          "depth_cm": 140.75,
+          "clarity": 4
+        },
+        {
+          "day": "2031-09-22",
+          "depth_cm": 128.1,
+          "clarity": 6
+        }
+      ]
+    },
+    {
+      "code": "R-03",
+      "name": "Alder pool",
+      "setting": {
+        "bank": "left",
+        "shade": 0.8
+      },
+      "species": [
+        "dipper"
+      ],
+      "readings": [
+        {
+          "day": "2031-09-01",
+          "depth_cm": 45.0,
+          "clarity": 9
+        },
+        {
+          "day": "2031-09-22",
+          "depth_cm": 47.6,
+          "clarity": 9
+        }
+      ]
+    }
+  ]
+}

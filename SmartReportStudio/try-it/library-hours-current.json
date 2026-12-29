@@ -1,0 +1,26 @@
+{
+  "plan": "Current opening hours",
+  "branches": [
+    {
+      "branch": "Harbour",
+      "unit": "visits",
+      "morning": 120,
+      "afternoon": 340,
+      "open_days": 5
+    },
+    {
+      "branch": "Hillside",
+      "unit": "visits",
+      "morning": 45,
+      "afternoon": 150,
+      "open_days": 4
+    },
+    {
+      "branch": "Station",
+      "unit": "visits",
+      "morning": 310,
+      "afternoon": 0,
+      "open_days": 6
+    }
+  ]
+}

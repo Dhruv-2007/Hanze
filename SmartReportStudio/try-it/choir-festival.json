@@ -1,0 +1,44 @@
+{
+  "festival": "Voices by the Lake",
+  "languages": [
+    "Deutsch",
+    "Ελληνικά",
+    "日本語"
+  ],
+  "ensembles": [
+    {
+      "name": "Harbour Voices",
+      "home": "Lindholm",
+      "pieces": [
+        {
+          "title": "Evening Song",
+          "mood": "quiet"
+        },
+        {
+          "title": "Nordic Round",
+          "mood": "lively"
+        }
+      ]
+    },
+    {
+      "name": "Χορωδία Αυγή",
+      "home": "Νάξος",
+      "pieces": [
+        {
+          "title": "Θάλασσα",
+          "mood": "quiet"
+        }
+      ]
+    },
+    {
+      "name": "朝の合唱団",
+      "home": "松本",
+      "pieces": []
+    }
+  ],
+  "notes": {
+    "rain plan": "Move to the old barn",
+    "quiet hours": "",
+    "contact desk": null
+  }
+}

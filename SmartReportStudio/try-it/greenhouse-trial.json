@@ -1,0 +1,71 @@
+{
+  "trial": "Tomato covers",
+  "beds": [
+    {
+      "bed": "A1",
+      "fruit_open": 14.2,
+      "fruit_covered": 19.8,
+      "supplied_change": 5.6,
+      "first_ripe": "2031-06-20",
+      "last_picked": "2031-09-30"
+    },
+    {
+      "bed": "A2",
+      "fruit_open": 12.0,
+      "fruit_covered": 11.5,
+      "supplied_change": -0.5,
+      "first_ripe": "2031-06-28",
+      "last_picked": "2031-09-18"
+    },
+    {
+      "bed": "B1",
+      "fruit_open": 0,
+      "fruit_covered": 8.25,
+      "supplied_change": 8.25,
+      "first_ripe": "2031-07-05",
+      "last_picked": "2031-10-04"
+    }
+  ],
+  "weekly": [
+    {
+      "week": "2031-06-02",
+      "cover": "open",
+      "soil_moisture": 31
+    },
+    {
+      "week": "2031-06-02",
+      "cover": "covered",
+      "soil_moisture": 38
+    },
+    {
+      "week": "2031-06-09",
+      "cover": "open",
+      "soil_moisture": 28
+    },
+    {
+      "week": "2031-06-09",
+      "cover": "covered",
+      "soil_moisture": 37
+    },
+    {
+      "week": "2031-06-16",
+      "cover": "open",
+      "soil_moisture": 35
+    },
+    {
+      "week": "2031-06-16",
+      "cover": "covered",
+      "soil_moisture": 41
+    },
+    {
+      "week": "2031-06-23",
+      "cover": "open",
+      "soil_moisture": null
+    },
+    {
+      "week": "2031-06-23",
+      "cover": "covered",
+      "soil_moisture": 39
+    }
+  ]
+}

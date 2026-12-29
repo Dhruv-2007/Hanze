@@ -1,0 +1,26 @@
+{
+  "plan": "Longer afternoons",
+  "branches": [
+    {
+      "branch": "Station",
+      "unit": "visits",
+      "morning": 295,
+      "afternoon": 85,
+      "open_days": 6
+    },
+    {
+      "branch": "Harbour",
+      "unit": "visits",
+      "morning": 118,
+      "afternoon": 402,
+      "open_days": 6
+    },
+    {
+      "branch": "Lakeside",
+      "unit": "visits",
+      "morning": 60,
+      "afternoon": 75,
+      "open_days": 3
+    }
+  ]
+}
