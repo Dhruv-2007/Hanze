@@ -1,0 +1,20 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+  tomcat:
+    # An oversized upload is read to its end, so that the browser receives the readable refusal.
+    max-swallow-size: -1
+    threads:
+      max: 16
+spring:
+  application:
+    name: smart-report
+  main:
+    banner-mode: "off"
+  web:
+    resources:
+      add-mappings: true
+logging:
+  level:
+    root: warn
+    eu.ecosphere.smartreport: info

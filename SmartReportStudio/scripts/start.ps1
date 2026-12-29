@@ -18,17 +18,6 @@ $ErrorActionPreference = 'Stop'
 $SecondsToStart = 120
 $MillisecondsToStop = 10000
 
-# In a distribution the JAR is next to the scripts folder, in the source tree it is in target.
-function Find-JarFolder {
-    $appFolder = Split-Path -Parent $PSScriptRoot
-    foreach ($folder in @($appFolder, (Join-Path $appFolder 'target'))) {
-        if (Test-Path -LiteralPath (Join-Path $folder 'smart-report.jar')) {
-            return $folder
-        }
-    }
-    throw "smart-report.jar was not found in $appFolder. In the source folder, run scripts\build.ps1 first."
-}
-
 function Assert-PortIsFree {
     $listeners = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
     if (@($listeners | Where-Object { $_.Port -eq $Port }).Count -gt 0) {
@@ -46,12 +35,11 @@ function Assert-PortIsFree {
     }
 }
 
-# The JAR is named relative to its folder because Java on Windows cannot read every letter in an argument.
-function Start-App([string] $JavaFolder, [string] $JarFolder) {
+function Start-App([string] $JavaFolder, [string] $AppFolder) {
     $start = New-Object System.Diagnostics.ProcessStartInfo
     $start.FileName = Get-JavaProgram $JavaFolder 'java'
-    $start.Arguments = "-jar smart-report.jar --server.address=127.0.0.1 --server.port=$Port"
-    $start.WorkingDirectory = $JarFolder
+    $start.Arguments = "-cp `"smart-report-expanded/BOOT-INF/classes;smart-report-expanded/BOOT-INF/lib/*`" eu.ecosphere.smartreport.SmartReportApplication --server.address=127.0.0.1 --server.port=$Port"
+    $start.WorkingDirectory = $AppFolder
     $start.UseShellExecute = $false
     return [System.Diagnostics.Process]::Start($start)
 }
@@ -92,11 +80,11 @@ function Open-Browser {
 $address = "http://127.0.0.1:$Port/"
 $app = $null
 try {
-    $jarFolder = Find-JarFolder
-    $javaFolder = Find-JavaFolder -BundledFolder (Join-Path $jarFolder 'runtime')
+    $appFolder = Split-Path -Parent $PSScriptRoot
+    $javaFolder = Find-JavaFolder -BundledFolder (Join-Path $appFolder 'runtime')
     Assert-PortIsFree
     Write-Host 'Starting Smart Report Studio ...'
-    $app = Start-App $javaFolder $jarFolder
+    $app = Start-App $javaFolder $appFolder
     Wait-UntilReady $app
     Write-Host "Smart Report Studio is running at $address"
     Write-Host 'Keep this window open. Press Ctrl+C or close it to stop.'
