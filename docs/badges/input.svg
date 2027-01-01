@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="24" role="img" aria-label="Input JSON / ZIP">
+  <title>Input JSON / ZIP</title>
+  <rect width="142" height="24" rx="4" fill="#30363d"/>
+  <path d="M51 0H138q4 0 4 4v16q0 4-4 4H51Z" fill="#176455"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" fill="white">
+    <text x="25.5" y="16">Input</text>
+    <text x="96.5" y="16" font-weight="bold">JSON / ZIP</text>
+  </g>
+</svg>

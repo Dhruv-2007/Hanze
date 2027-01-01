@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="24" role="img" aria-label="Angular 22.3.4">
+  <title>Angular 22.3.4</title>
+  <rect width="130" height="24" rx="4" fill="#30363d"/>
+  <path d="M66 0H126q4 0 4 4v16q0 4-4 4H66Z" fill="#176455"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" fill="white">
+    <text x="33.0" y="16">Angular</text>
+    <text x="98.0" y="16" font-weight="bold">22.3.4</text>
+  </g>
+</svg>

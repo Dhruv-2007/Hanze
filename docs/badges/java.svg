@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="24" role="img" aria-label="Java 21">
+  <title>Java 21</title>
+  <rect width="85" height="24" rx="4" fill="#30363d"/>
+  <path d="M49 0H81q4 0 4 4v16q0 4-4 4H49Z" fill="#176455"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" fill="white">
+    <text x="24.5" y="16">Java</text>
+    <text x="67.0" y="16" font-weight="bold">21</text>
+  </g>
+</svg>

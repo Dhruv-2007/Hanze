@@ -1,12 +1,34 @@
+<div align="center">
+
 # Smart Report Studio
 
-<p align="center">Build a report from JSON, check each figure against its source and export a PDF.<br>Runs locally with Java 21, Spring Boot and Angular.</p>
+</div>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#editor-walkthrough">Editor walkthrough</a> · <a href="#compare-two-files">Compare two files</a> · <a href="#sample-checks">Sample checks</a></p>
+<p align="center">Build a report from JSON, check each figure against its source and export a PDF.</p>
+
+<p align="center">
+  <a href="https://adoptium.net/"><img src="docs/badges/java.svg" alt="Java 21"></a>
+  <a href="https://spring.io/projects/spring-boot"><img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.1.4"></a>
+  <a href="https://angular.dev/"><img src="docs/badges/angular.svg" alt="Angular 22.3.4"></a>
+  <a href="#editor-walkthrough"><img src="docs/badges/input.svg" alt="Input JSON / ZIP"></a>
+  <a href="#6-export-and-reopen"><img src="docs/badges/export.svg" alt="Export PDF"></a>
+  <a href="#runtime-and-storage"><img src="docs/badges/runtime.svg" alt="Runtime Local"></a>
+</p>
+
+<p align="center"><a href="#technical-specifications">Technical specifications</a> · <a href="#quick-start">Quick start</a> · <a href="#editor-walkthrough">Editor walkthrough</a> · <a href="#compare-two-files">Compare two files</a> · <a href="#sample-checks">Sample checks</a></p>
 
 ![Three monitoring stations plotted by date, with the readings above the chart and graph settings on the right](docs/images/chart.png)
 
 *The same river survey appears as a table and a line chart. Select a reading to inspect the JSON behind it.*
+
+## Technical specifications
+
+| Component | Technology | Role |
+| --- | --- | --- |
+| Browser interface | Angular 22.3.4 | Edit sections, inspect source values and configure charts |
+| Local server | Java 21, Spring Boot 4.1.4, Tomcat 11.0.30 | Serve the editor and process reports on your machine |
+| Report templates | FreeMarker 2.3.35 | Turn report sections and source references into HTML |
+| PDF export | OpenHTMLtoPDF 1.5.7, Apache PDFBox 3.0.8 | Render the report as a downloadable PDF |
 
 ## Quick start
 
@@ -115,7 +137,7 @@ Use the [example files](SmartReportStudio/try-it/) to check a different part of 
 
 ## Runtime and storage
 
-The Angular interface runs in the browser. Spring Boot serves the interface and handles the report locally. FreeMarker templates format the report for PDF export. The [expanded application](SmartReportStudio/smart-report-expanded/) contains compiled Java classes, frontend bundles and runtime libraries.
+The [expanded application](SmartReportStudio/smart-report-expanded/) contains compiled Java classes, frontend bundles and runtime libraries.
 
 Reports, input copies and templates are stored in `SmartReportStudio` under your home directory. Deleting a report removes its saved copy. Your original file stays in place. Keep the library folder separate from the downloaded application when backing up your work.
 
