@@ -1,92 +1,122 @@
-<div align="center">
-
 # Smart Report Studio
 
-**Turn any JSON file into a readable report with tables, graphs, traceable sources and a PDF, entirely on your own PC.**
+<p align="center">Build a report from JSON, check each figure against its source and export a PDF.<br>Runs locally with Java 21, Spring Boot and Angular.</p>
 
-![Java 21](https://img.shields.io/badge/Java-21-1f4f46?style=flat-square)
-![Spring Boot 4.1](https://img.shields.io/badge/Spring%20Boot-4.1.4-1f4f46?style=flat-square)
-![Angular](https://img.shields.io/badge/Angular-22.3-1f4f46?style=flat-square)
-![Runs locally](https://img.shields.io/badge/runs-locally-1f4f46?style=flat-square)
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#editor-walkthrough">Editor walkthrough</a> · <a href="#compare-two-files">Compare two files</a> · <a href="#sample-checks">Sample checks</a></p>
 
-[Quick start](#quick-start) · [Features](#features) · [How it works](#how-it-works) · [Documentation](#documentation) · [What changed](CHANGES.md)
+![Three monitoring stations plotted by date, with the readings above the chart and graph settings on the right](docs/images/chart.png)
 
-<img src="docs/images/editor.png" alt="Report editor with section list, live report and style panel" width="100%">
-
-</div>
-
-## What it does
-
-You give it JSON files (or a ZIP of them). It works out the lists and values inside, builds a report you can read at once, and lets you adjust it and save a PDF. You do not configure a schema first.
-
-**It presents values and does not calculate business results.** A difference, total or percentage appears only when your file contains it. Missing, `null`, empty and `0` are kept apart.
-
-## Features
-
-| | |
-|---|---|
-| **Any JSON** | Loose files or ZIP archives. File names referenced inside an archive are followed. |
-| **Automatic reading** | Detects groups, field types, labels and likely links. You can correct them in the **Data** view and save the choices as a mapping file. |
-| **Traceable figures** | Click a figure to see its file, place (JSON Pointer) and raw value. The PDF ends with a Sources section and a coverage statement. |
-| **9 chart types** | Bars, grouped bars, line, step, band, scatter, profile, timeline, network. Charts are suggested from your data. |
-| **Compare** | Two sets of records side by side, matched by key, by hand, or left unaligned. |
-| **Library** | Reports and templates saved in a folder in your home directory, with thumbnails, search and Draft/Complete status. |
-| **Many scripts** | Bundled Noto, Droid and Nanum fonts, with right-to-left support in the PDF. |
-| **Local only** | Listens on `127.0.0.1`, refuses foreign hosts and origins, needs no account. |
-
-## Screenshots
-
-| Library | Start a report |
-|---|---|
-| ![Library of saved reports](docs/images/library.png) | ![New report dialog](docs/images/new-report.png) |
-| **Check how the data is read** | **Compare** |
-| ![Data view](docs/images/data-view.png) | ![Compare panel](docs/images/compare.png) |
-| **Export** | |
-| ![Export dialog](docs/images/export.png) | |
+*The same river survey appears as a table and a line chart. Select a reading to inspect the JSON behind it.*
 
 ## Quick start
 
-You need **Java 21 or newer** ([Temurin](https://adoptium.net)) and `smart-report.jar`.
+Download the [repository ZIP](https://github.com/Dhruv-2007/Hanze/archive/refs/heads/main.zip), extract it and check that `java -version` reports Java 21. The package includes the browser interface and server libraries.
 
-```bash
-java -jar smart-report.jar --server.port=8082
+**Windows** — Open `SmartReportStudio` and double-click `Start Smart Report Studio.cmd`. Keep the terminal open while you work. See the [Windows guide](SmartReportStudio/docs/windows.md) for Java setup and alternate ports.
+
+**macOS or Linux** — From the repository root, run
+
+```sh
+cd SmartReportStudio
+java -cp "smart-report-expanded/BOOT-INF/classes:smart-report-expanded/BOOT-INF/lib/*" eu.ecosphere.smartreport.SmartReportApplication --server.address=127.0.0.1 --server.port=8082
 ```
 
-Open <http://127.0.0.1:8082/>, press **New report** and choose a file. The `try-it` folder of the app package has made-up examples.
+Open [127.0.0.1:8082](http://127.0.0.1:8082/). Stop the server with Ctrl+C.
 
-On Windows you can double-click `Start Smart Report Studio.cmd` instead. See [Getting started](docs/GETTING-STARTED.md) for options and troubleshooting.
+## Editor walkthrough
 
-## How it works
+### 1. Import a survey
 
-```mermaid
-flowchart LR
-  A[JSON / ZIP] --> B[source<br/>read safely]
-  B --> C[discovery<br/>find structure]
-  C --> D[mapping<br/>name and link]
-  D --> E[comparison<br/>optional]
-  D --> F[design + chart]
-  E --> F
-  F --> G[document]
-  G --> H[HTML preview]
-  G --> I[PDF<br/>separate Java process]
-```
+Choose **New report** → **Browse files** and open [river-survey.json](SmartReportStudio/try-it/river-survey.json) from the extracted `try-it` folder. You can also drop a JSON file or ZIP into the dialog.
 
-Details are in [Architecture](docs/ARCHITECTURE.md).
+![New report dialog with a drop area and Browse files button](docs/images/start.png)
 
-## Documentation
+*The editor creates a draft as soon as the file opens. You can review the first report before deciding how to format it.*
 
-| Document | Contents |
-|---|---|
-| [Getting started](docs/GETTING-STARTED.md) | Install, run, configure, use, troubleshoot |
-| [Architecture](docs/ARCHITECTURE.md) | Packages, data flow, storage |
-| [HTTP API](docs/API.md) | Every endpoint, with a working example |
-| [File formats](docs/FILE-FORMATS.md) | `.srg` design files, mappings, library folder |
-| [Security and limits](docs/SECURITY-AND-LIMITS.md) | Protections and every default limit |
-| [Every change, in plain English](CHANGES.md) | Readable version of the diff, area by area and file by file |
-| [Comparison with the previous version](docs/COMPARISON.md) | Added, changed, removed, and compatibility |
-| [Dependency changes](docs/DEPENDENCIES.md) | Library by library |
-| [About the diff](diff/README.md) | What the patch files contain and how they were checked |
+### 2. Read the draft
 
-## About this repository
+Use **Sections** on the left to jump to **stations**. Each row describes a location. In **stations / readings**, each row describes one visit. Follow **Belongs to** to see which station recorded it.
 
-This documentation was written from the packaged release (`smart-report.jar`, version 1.0.0). The release has no Java or Angular source, so backend details come from **decompiled** classes and frontend details from the built bundle. The app's original README mentions source folders, tests and further documents (`docs/architecture.md`, `AGENTS.md` and others) that were not in the package.
+![River survey draft with the sections list, nested readings and Style controls](docs/images/report.png)
+
+*Select a section to edit it in the right panel. Open **Style** for report-wide choices such as typeface, colour and number format.*
+
+### 3. Trace a reading
+
+Select **84.5** in the first row of **stations / readings**. The source panel identifies the file and the exact field. Use **Back to figure** to return to the table.
+
+![Source panel showing river-survey.json and the path to the first depth reading](docs/images/source.png)
+
+*The path `/stations/0/readings/0/depth_cm` identifies the first reading at the first station. On 22 September, R-01 has a depth of `0` and a clarity of `null`. Only the depth has a numeric value.*
+
+### 4. Check how the file was read
+
+Switch to **Data**. Select **stations** and review the **ID column**. In this example, `code` identifies the station. Expand the readings list to inspect all eight rows before changing which records to include.
+
+![Data view showing the raw station rows, inclusion controls and ID column selection](docs/images/data.png)
+
+*Use **Data** to review the records behind the report. Return to **Report** to change how those records appear on the page.*
+
+### 5. Adjust the graph
+
+Select **depth cm by day** under **Graphs** to reproduce the [opening view](#smart-report-studio).
+
+| Graph control | Selection | Effect |
+| --- | --- | --- |
+| Data group | stations / readings | Use one observation per row |
+| Kind of graph | Line chart | Follow readings over time |
+| Along the bottom | day | Place each visit on the date axis |
+| Split by | Belongs to | Draw one series per station |
+| Values | depth cm | Plot depth on the vertical axis |
+
+Check the final point for R-01. The line reaches zero because the file supplies a zero. You can select **clarity** instead to inspect a field with a missing reading.
+
+### 6. Export and reopen
+
+Choose **Export**. Check the file name and coverage count before selecting **Save PDF**. The unchanged sample shows **44 of 44 values**. Leave **Mark as complete** unchecked to keep working on the draft.
+
+![Export dialog with coverage, completion, template and Save PDF controls](docs/images/export.png)
+
+*The exported survey spans three A4 pages. Look up S8 in the sources to check the first depth reading against the original record.*
+
+Choose **Reports** at the top left to reopen the saved draft. To reuse the layout with different data, choose **Save as template** in the export dialog.
+
+![Reports library showing the saved river survey draft, search and status filters](docs/images/library.png)
+
+*Search by name or filter by **Draft** and **Complete**. The library saves a copy of the input alongside the report.*
+
+## Compare two files
+
+Start a **New report** and select [library-hours-current.json](SmartReportStudio/try-it/library-hours-current.json) and [library-hours-proposed.json](SmartReportStudio/try-it/library-hours-proposed.json) together. Open **Compare** and choose the suggestion pairing the two **branches** lists. Check that **branch** identifies the same location in each file.
+
+![Comparison preview with Harbour and Station matched across two sets of branch records](docs/images/matched.png)
+
+*Station comes first in the proposed file. Matching by branch name keeps its figures paired with Station in the current file.*
+
+| Branch | Current afternoon visits | Proposed afternoon visits | Result |
+| --- | ---: | ---: | --- |
+| Harbour | 340 | 402 | Matched |
+| Station | 0 | 85 | Matched |
+| Hillside | 150 | — | Current only |
+| Lakeside | — | 75 | Proposed only |
+
+A dash here means the entire branch is absent on that side. Station’s zero is a recorded value. The app shows a change, total or percentage only when the input supplies it.
+
+## Sample checks
+
+Use the [example files](SmartReportStudio/try-it/) to check a different part of the workflow.
+
+| File | Action | Expected result |
+| --- | --- | --- |
+| `choir-festival.json` | Inspect the text fields and lists | Empty text, an empty list and null remain distinct |
+| `greenhouse-trial.json` | Compare **fruit open** and **fruit covered** in **beds**, add **supplied change**, then **Swap sides** | The change disappears because the reverse value is absent |
+| `orchard-years.zip` | Check **Data** → **Files**, then compare the two tree lists | The index identifies two files and trees match by name |
+| `river-survey.json` | Choose **Compare** → **Custom** and match R-01 with R-02 by day | A date present on only one side appears separately |
+
+## Runtime and storage
+
+The Angular interface runs in the browser. Spring Boot serves the interface and handles the report locally. FreeMarker templates format the report for PDF export. The [expanded application](SmartReportStudio/smart-report-expanded/) contains compiled Java classes, frontend bundles and runtime libraries.
+
+Reports, input copies and templates are stored in `SmartReportStudio` under your home directory. Deleting a report removes its saved copy. Your original file stays in place. Keep the library folder separate from the downloaded application when backing up your work.
+
+[Application guide](SmartReportStudio/README.md) · [Sample instructions](SmartReportStudio/try-it/README.txt) · [Change notes](CHANGES.md)
